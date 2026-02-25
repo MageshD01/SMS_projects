@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background: linear-gradient(120deg,#4e73df,#00c6ff);
+            min-height: 100vh;
+        }
+
+        .card{
+            border-radius: 18px;
+            border: none;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        }
+
+        .form-floating > label{
+            color: #6c757d;
+        }
+
+        .form-control:focus{
+            border-color: #4e73df;
+            box-shadow: 0 0 8px rgba(78,115,223,0.5);
+        }
+
+        .btn-success{
+            background: linear-gradient(45deg,#28a745,#1e7e34);
+            border: none;
+        }
+
+        .btn-success:hover{
+            background: linear-gradient(45deg,#1e7e34,#145c26);
+        }
+
+        .card-header{
+            border-radius: 18px 18px 0 0;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <div class="card col-lg-7 mx-auto">
+
+        <div class="card-header bg-primary text-white text-center">
+            <h4><i class="fa-solid fa-user-edit"></i> Edit Student</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST" novalidate>
+                {% csrf_token %}
+
+                <!-- Name -->
+                <div class="form-floating mb-3">
+                    <input class="form-control" name="name" value="{{ student.name }}" required placeholder="Name">
+                    <label>Name</label>
+                </div>
+
+                <!-- Email -->
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control" name="email" value="{{ student.email }}" required placeholder="Email">
+                    <label>Email</label>
+                </div>
+
+                <!-- Phone -->
+                <div class="form-floating mb-3">
+                    <input class="form-control" name="phone" value="{{ student.phone }}" required placeholder="Phone">
+                    <label>Phone</label>
+                </div>
+
+                <!-- Course -->
+                <div class="form-floating mb-3">
+                    <input class="form-control" name="course" value="{{ student.course }}" required placeholder="Course">
+                    <label>Course</label>
+                </div>
+
+                <!-- Age -->
+                <div class="form-floating mb-3">
+                    <input type="number" class="form-control" name="age" value="{{ student.age }}" required placeholder="Age">
+                    <label>Age</label>
+                </div>
+
+                <!-- Gender -->
+                <div class="form-floating mb-3">
+                    <select class="form-select" name="gender">
+                        <option value="Male" {% if student.gender == "Male" %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if student.gender == "Female" %}selected{% endif %}>Female</option>
+                        <option value="Other" {% if student.gender == "Other" %}selected{% endif %}>Other</option>
+                    </select>
+                    <label>Gender</label>
+                </div>
+
+                <!-- Address -->
+                <div class="form-floating mb-3">
+                    <textarea class="form-control" name="address" placeholder="Address">{{ student.address }}</textarea>
+                    <label>Address</label>
+                </div>
+
+                <!-- Buttons -->
+                <div class="text-center">
+                    <a href="{% url 'student_list' %}" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"></i> Back
+                    </a>
+                    <button class="btn btn-success">
+                        <i class="fa fa-save"></i> Update
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
